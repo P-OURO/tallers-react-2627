@@ -38,7 +38,7 @@ function FormulariTasca({}) {
                 aria-describedby={error ? 'error-tasca' : 'ajuda-tasca'}
                 placeholder="Introdueix la tasca"/>
             {error && <Missatge text={error} tipus="error" />}
-            <Boto type="submit">Afegeix</Boto>
+            <Boto type="submit" variant="terciari">Afegeix</Boto>
         </form>
     )
 }
