@@ -1,5 +1,7 @@
-import { Link, Route, Routes } from 'react-router'
+import { Route, Routes } from 'react-router'
+import Layout from './components/Layout.jsx'
 import PaginaInici from './pages/PaginaInici.jsx'
+import PaginaNoTrobada from './pages/PaginaNoTrobada.jsx'
 import PaginaTasques from './pages/PaginaTasques.jsx'
 
 //Export default -> sin {}
@@ -7,23 +9,13 @@ import PaginaTasques from './pages/PaginaTasques.jsx'
 
 function App() {
   return (
-    <div className='container'>
-      <header>
-        <h1 className='font-extrabold text-7xl'>Hola món!</h1>
-        <nav aria-label="Navegació principal" className='container-buttons'>
-          <Link to="/">Inici</Link>
-          <Link to="/tasques">Tasques</Link>
-        </nav>
-      </header>
-
-      <main>
-        <Routes>
-          <Route path="/" element={<PaginaInici />} />
-          <Route path="/tasques" element={<PaginaTasques />} />
-        </Routes>
-      </main>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<PaginaInici />} />
+        <Route path="tasques" element={<PaginaTasques />} />
+        <Route path="*" element={<PaginaNoTrobada />} />
+      </Route>
+    </Routes>
   )
 }
-
 export default App
