@@ -1,53 +1,28 @@
-import { useState, useContext, useEffect } from 'react'
-import Comptador from './components/Comptador';
-import Targeta from './components/Targeta';
-import FormulariTasca from './components/FormulariTasca';
-import LlistaTasques from './components/LlistaTasques';
-import FiltreTasques from './components/FiltreTasques';
+import { Link, Route, Routes } from 'react-router'
+import PaginaInici from './pages/PaginaInici.jsx'
+import PaginaTasques from './pages/PaginaTasques.jsx'
 
 //Export default -> sin {}
 //Export sense default -> amb {}
-import { TasquesContext } from './context/TasquesContext';
 
 function App() {
-  const CLAU_FILTRE = 'hola-mon.filtre'
-  const FILTRES_VALIDS = ['totes', 'pendents', 'fetes']
-  const [comptador, setComptador] = useState(0);
-  const { tasques } = useContext(TasquesContext);
-  const [filtre, setFiltre] = useState(llegeixFiltre);
-  
-  function llegeixFiltre() {
-    try {
-      const guardat = localStorage.getItem(CLAU_FILTRE)
-      if (!guardat) return 'totes'
-      
-      const valor = JSON.parse(guardat)
-      return FILTRES_VALIDS.includes(valor) ? valor : 'totes'
-    } catch {
-      return 'totes';
-    }
-  }
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(CLAU_FILTRE, JSON.stringify(filtre))
-    } catch {
-      // L’aplicació continua funcionant en memòria.
-    }
-  }, [filtre])
-
   return (
-    <main className='container'>
-      <Targeta titol="Comptador">
-        <Comptador valor={comptador} missatge={missatge} tipus={tipus} onCanvia={canvia} onReinicia={reset} />
-      </Targeta>
+    <div className='container'>
+      <header>
+        <h1 className='font-extrabold text-7xl'>Hola món!</h1>
+        <nav aria-label="Navegació principal" className='container-buttons'>
+          <Link to="/">Inici</Link>
+          <Link to="/tasques">Tasques</Link>
+        </nav>
+      </header>
 
-      <Targeta titol="Tasques">
-        <FormulariTasca/>
-        <LlistaTasques filtre={filtre}></LlistaTasques>
-        <FiltreTasques filtre={filtre} onCanviaFiltre={setFiltre}></FiltreTasques>
-      </Targeta>
-    </main>
+      <main>
+        <Routes>
+          <Route path="/" element={<PaginaInici />} />
+          <Route path="/tasques" element={<PaginaTasques />} />
+        </Routes>
+      </main>
+    </div>
   )
 }
 

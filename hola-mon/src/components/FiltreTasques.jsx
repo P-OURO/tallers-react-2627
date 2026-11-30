@@ -9,7 +9,7 @@ const FILTRES = [
 function FiltreTasques({ filtre, onCanviaFiltre }) {
 
     return (
-        <div role="group" aria-label="Filtrar tasques">
+        <div role="group" aria-label="Filtrar tasques" className="mt-3">
             {FILTRES.map(({ id, etiqueta }) => (
                 <Boto key={id} variant={filtre === id ? 'primari' : 'secundari'} onClick={() => onCanviaFiltre(id)} aria-pressed={filtre === id}>{etiqueta}</Boto>
             ))}

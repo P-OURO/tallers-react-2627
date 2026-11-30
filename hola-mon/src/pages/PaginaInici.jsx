@@ -29,14 +29,12 @@ function PaginaInici() {
   }
 
   return (
-    <main className='container'>
+    <div className='container'>
       <Targeta titol="Comptador">
-        <Comptador valor={comptador} missatge={missatge} tipus={tipus} onCanvia={canvia} onReinicia={reinicia}
-          pas={1}
-        />
+        <Comptador valor={comptador} missatge={missatge} tipus={tipus} onCanvia={canvia} onReinicia={reinicia} pas={1}/>
       </Targeta>
 
       <Link to="/tasques">Ves a les tasques</Link>
-    </main>
+    </div>
   )
-}
+} export default PaginaInici
