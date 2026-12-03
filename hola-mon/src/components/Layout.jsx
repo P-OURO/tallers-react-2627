@@ -12,6 +12,7 @@ function Layout() {
                 <nav aria-label="Navegació principal" className='container-buttons'>
                     <NavLink to="/" end className={classeEnllac}>Inici</NavLink>
                     <NavLink to="/tasques" className={classeEnllac}>Tasques</NavLink>
+                    <NavLink to="/descobreix" className={classeEnllac}>Descobreix</NavLink>
                 </nav>
             </header>
 
