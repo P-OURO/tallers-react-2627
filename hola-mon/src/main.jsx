@@ -7,10 +7,10 @@ import TasquesProvider from './context/TasquesProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <TasquesProvider>
-        <App />
-      </TasquesProvider>
-    </BrowserRouter>
+  <BrowserRouter>
+    <TasquesProvider>
+      <App />
+    </TasquesProvider>
+  </BrowserRouter>
   </StrictMode>
 )

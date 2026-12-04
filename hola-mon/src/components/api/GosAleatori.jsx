@@ -22,11 +22,11 @@ function GosAleatori() {
       setCarregant(false);
     }
   }
-  carrega()
+  carrega();
 }, [recarregar])
 
   return (
-    <div className='container'>
+    <div>
       {carregant && <Missatge text="Carregant gos" />}
       {!carregant && error && <Missatge text={error} tipus="error" />}
 

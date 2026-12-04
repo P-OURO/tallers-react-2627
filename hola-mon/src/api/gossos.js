@@ -12,6 +12,6 @@ export async function obteGosAleatori(signal) {
     if (dades.status == "success" && typeof dades.message == 'string') {
         return dades.message;
     } else {
-        return new Error("El estat no és exitós o el format no és correcte");
+        throw new Error("El estat no és exitós o el format no és correcte");
     }
 }
