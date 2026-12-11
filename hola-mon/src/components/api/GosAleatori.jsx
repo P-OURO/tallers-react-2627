@@ -10,20 +10,27 @@ function GosAleatori() {
   const [recarregar, setRecarregar] = useState(0)
 
   useEffect(() => {
-  async function carrega() {
-    setCarregant(true)
-    setError('')
+    const controlador = new AbortController()
 
-    try {
-      setGos(await obteGosAleatori());
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setCarregant(false);
+    async function carrega() {
+      setCarregant(true)
+      setError('')
+
+      try {
+        setGos(await obteGosAleatori(controlador.signal));
+      } catch (err) {
+        if (err.name === 'AbortError') return
+        setError(err.message);
+      } finally {
+        if (!controlador.signal.aborted) {
+          setCarregant(false);
+        }
+      }
     }
-  }
-  carrega();
-}, [recarregar])
+    carrega();
+
+    return () => controlador.abort()
+  }, [recarregar])
 
   return (
     <div>
